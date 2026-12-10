@@ -1,0 +1,227 @@
+.site-header nav .nav-signin {
+  color: #355134;
+  font-weight: 750;
+}
+
+.account-layout,
+.account-dashboard {
+  padding-block: clamp(2rem, 6vw, 5.25rem);
+  min-height: 66vh;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  max-width: 63rem;
+  align-items: stretch;
+}
+
+.account-layout-signup {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+}
+
+.account-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-layout .account-card {
+  border-top: 4px solid #657652;
+}
+
+.account-card h1,
+.account-dashboard h1 {
+  font-size: clamp(2.5rem, 6vw, 4.65rem);
+  line-height: .95;
+  letter-spacing: -.05em;
+}
+
+.account-card h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.03;
+}
+
+.account-card h3 {
+  margin-top: 1.3rem;
+  font-size: 1.3rem;
+}
+
+.account-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.account-form {
+  max-width: 36rem;
+}
+
+.account-form :is(input, select, textarea),
+.invitation-details input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.8rem;
+  padding: .65rem .75rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #707767;
+  font-size: 1rem;
+}
+
+.account-form .button {
+  justify-self: start;
+  margin-top: .3rem;
+}
+
+.signup-intro {
+  margin-top: .8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.signup-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.signup-wide {
+  grid-column: 1 / -1;
+}
+
+.signup-course-status {
+  display: grid;
+  justify-items: start;
+  gap: .4rem;
+}
+
+.signup-invitation {
+  display: grid;
+  gap: .7rem;
+  margin-top: 1rem;
+}
+
+.signup-invitation .preview-form {
+  margin-top: 0;
+}
+
+.signup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.account-link {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  color: #355134;
+  font-weight: 720;
+}
+
+.account-card > p.account-error,
+.account-error {
+  color: #8e342b;
+}
+
+.account-card > p.account-feedback,
+.account-feedback {
+  color: #355134;
+}
+
+.account-card > p.account-error:empty,
+.account-card > p.account-feedback:empty {
+  margin: 0;
+}
+
+.account-note,
+.account-card .account-note {
+  color: var(--muted);
+  line-height: 1.4;
+  font-size: 1rem;
+}
+
+.account-dashboard {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.account-dashboard-header,
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+}
+
+.account-dashboard-header {
+  justify-content: space-between;
+}
+
+.account-dashboard-header p {
+  margin-top: .5rem;
+  overflow-wrap: anywhere;
+}
+
+.account-status {
+  display: grid;
+  justify-items: start;
+  gap: .7rem;
+  margin-top: .65rem;
+}
+
+.account-list {
+  display: grid;
+  gap: .65rem;
+  list-style: none;
+  padding: 0;
+  margin: .8rem 0 0;
+}
+
+.account-list li,
+.invitation-details {
+  display: grid;
+  gap: .45rem;
+  padding: 1rem;
+  background: #edf0e1;
+  border-left: 3px solid #657652;
+}
+
+.account-list li h3 {
+  margin: 0;
+}
+
+.assignment-instructions {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.invitation-details {
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+
+.invitation-details label {
+  display: grid;
+  gap: .35rem;
+  font-weight: 650;
+}
+
+@media (max-width: 46rem) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-photo {
+    height: auto;
+    max-height: 18rem;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 32rem) {
+  .signup-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

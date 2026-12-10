@@ -1,0 +1,22 @@
+{
+  "name": "fieldwork-lms-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "invite": "node --env-file=.env scripts/invite-account.js",
+    "test": "node --test test/admissionsDashboard.test.js test/homepageLanguage.test.js",
+    "test:signin": "node --env-file=.env --test test/signin.test.js",
+    "test:chat": "node --env-file=.env --test test/documentChat.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "description":  "Check the Fieldwork LMS after code changes",
+    "hooks":  {
+                  "UserPromptSubmit":  [
+                                           {
+                                               "hooks":  [
+                                                             {
+                                                                 "commandWindows":  "python -c \"from pathlib import Path; import runpy; here = Path.cwd(); runpy.run_path(str(next(p / \u0027hooks\u0027 / \u0027quality.py\u0027 for p in (here, *here.parents) if (p / \u0027.codex\u0027 / \u0027hooks.json\u0027).is_file() and (p / \u0027hooks\u0027 / \u0027quality.py\u0027).is_file())), run_name=\u0027__main__\u0027)\" begin",
+                                                                 "command":  "python3 -c \"from pathlib import Path; import runpy; here = Path.cwd(); runpy.run_path(str(next(p / \u0027hooks\u0027 / \u0027quality.py\u0027 for p in (here, *here.parents) if (p / \u0027.codex\u0027 / \u0027hooks.json\u0027).is_file() and (p / \u0027hooks\u0027 / \u0027quality.py\u0027).is_file())), run_name=\u0027__main__\u0027)\" begin",
+                                                                 "timeout":  30,
+                                                                 "type":  "command",
+                                                                 "statusMessage":  "Recording the code baseline"
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                  "Stop":  [
+                               {
+                                   "hooks":  [
+                                                 {
+                                                     "commandWindows":  "python -c \"from pathlib import Path; import runpy; here = Path.cwd(); runpy.run_path(str(next(p / \u0027hooks\u0027 / \u0027quality.py\u0027 for p in (here, *here.parents) if (p / \u0027.codex\u0027 / \u0027hooks.json\u0027).is_file() and (p / \u0027hooks\u0027 / \u0027quality.py\u0027).is_file())), run_name=\u0027__main__\u0027)\" stop",
+                                                     "command":  "python3 -c \"from pathlib import Path; import runpy; here = Path.cwd(); runpy.run_path(str(next(p / \u0027hooks\u0027 / \u0027quality.py\u0027 for p in (here, *here.parents) if (p / \u0027.codex\u0027 / \u0027hooks.json\u0027).is_file() and (p / \u0027hooks\u0027 / \u0027quality.py\u0027).is_file())), run_name=\u0027__main__\u0027)\" stop",
+                                                     "timeout":  600,
+                                                     "type":  "command",
+                                                     "statusMessage":  "Checking changed LMS code"
+                                                 }
+                                             ]
+                               }
+                           ]
+              }
+}

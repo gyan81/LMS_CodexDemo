@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Review Report</title>
+  <style>
+    body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #1e293b; }
+    article { border-top: 1px solid #cbd5e1; padding: 1rem 0; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Code Review Report</h1>
+<!-- code-reviewer:page:2f237265636f6d6d656e646174696f6e -->
+    <article id="page-2f237265636f6d6d656e646174696f6e">
+      <h2>Recommendation</h2>
+      <p><code>/#recommendation</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the new page, its main navigation entry, and the six topic cards. Each card shows a figure from a 2026 report and suggests a skill to try.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>ESLint and the Vite production build passed with Node.js v24.14.0.</li><li>Chrome and Edge passed direct-link, keyboard navigation, skip-link, heading focus, route history, and topic rendering checks.</li><li>Chrome and Edge showed no page-wide horizontal overflow at 320, 390, 768, 900, and 1440 CSS pixels. Reviewed the desktop and mobile renders.</li><li>Verified the displayed figures against GitHub Octoverse and the Stack Overflow Developer Survey. The page uses a curated snapshot of those reports.</li><li>Browser coverage included Chrome and Edge. Screen-reader output remains unverified.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f237265636f6d6d656e646174696f6e -->
+<!-- code-reviewer:page:2f23636f7572736573 -->
+    <article id="page-2f23636f7572736573">
+      <h2>Courses</h2>
+      <p><code>/#courses</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the three stack courses, the MEAN STACK mouse-hover list, and their integration with catalog search, filters, course details, and registration under CAT-01, CAT-02, CAT-03, and UX-01 through UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>ESLint and the Vite production build passed under Node.js 22.</li><li>Chrome and Edge passed navigation order, catalog layout, mouse enter and exit, keyboard course details, and reduced-motion checks at 320, 390, 768, and 1440 CSS pixels.</li><li>Chrome and Edge passed search, filtering, sample prices, and course selection for registration. Touch emulation confirmed that tapping the MEAN STACK card keeps the technology list hidden.</li><li>Reviewed the hovered MEAN STACK card at 320 and 1440 CSS pixels. The list fits over the course photograph without covering the title or course controls.</li><li>The technology list is mouse-hover only as specified. Browser coverage included Chrome and Edge with emulated touch. Screen-reader output and physical touch devices remain unverified.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f23636f7572736573 -->
+<!-- code-reviewer:page:2f23686f6d65 -->
+    <article id="page-2f23686f6d65">
+      <h2>Home course carousel</h2>
+      <p><code>/#home</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the four-slide carousel with five-second autoplay, keyboard and pointer pause behavior, and the existing course navigation under CAT-01, CAT-02, CAT-03, and UX-01 through UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>ESLint and the Vite production build passed under Node.js 22.</li><li>Chrome and Edge browser-clock checks verified that the first slide remains visible for 4,999 milliseconds, advances at 5,000 milliseconds, and wraps through all four courses.</li><li>Verified Pause and Play, a full five-second delay after resuming, hover and keyboard pause behavior, and suspension while course details are open or Home is hidden.</li><li>Reduced motion starts autoplay paused. Explicit Play works with slide animations disabled. Manual selection, course details, registration, and surrounding navigation passed regression checks at 320, 390, 768, and 1440 CSS pixels.</li><li>Reviewed the pause control layout at 320 CSS pixels. Touch controls were checked with browser emulation. Screen-reader output and physical touch devices remain unverified.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f23686f6d65 -->
+<!-- code-reviewer:page:2f23726567697374726174696f6e -->
+    <article id="page-2f23726567697374726174696f6e">
+      <h2>Registration</h2>
+      <p><code>/#registration</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the four-field course registration form, Express validation, and the replacement PostgreSQL schema under CAT-03, UX-02, and UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Frontend lint, the production build, and backend JavaScript syntax checks passed.</li><li>The local PostgreSQL transaction replaced the empty public.users table in lms_db and verified all five columns and the unique email constraint.</li><li>An isolated PostgreSQL instance verified persisted course titles and locations, parameterized SQL, lowercase emails, and HTTP 201, 400, 409, and generic 500 behavior.</li><li>Concurrent case-variant requests for one email returned one 201 and one 409. A duplicate for a different course preserved the original registration.</li><li>Chrome and Edge verified field order, keyboard focus, validation, course preselection, the four-field request, and confirmation feedback at 320, 390, 768, and 1440 CSS pixels. The 320 and 1440 CSS pixel layouts were visually reviewed.</li><li>The local database schema was verified with psql. The API inserts ran against the isolated database. The pgAdmin UI and screen-reader output remain unverified.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f23726567697374726174696f6e -->
+<!-- code-reviewer:page:2f64617368626f617264 -->
+    <article id="page-2f64617368626f617264">
+      <h2>Course Enrollment Dashboard</h2>
+      <p><code>/dashboard</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the shared footer route, responsive course and location charts, and PostgreSQL aggregates under UX-01, UX-02, and UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Frontend ESLint, Vite production build, and backend JavaScript syntax checks passed.</li><li>An isolated PostgreSQL database verified empty counts, descending rankings, first-place ties, Unknown categories, and the category-and-count-only response. The existing users schema supplies both course and location.</li><li>Chrome and Edge verified the footer link, direct URL, focus, browser history, both charts, and tied highlights at 320, 390, 768, and 1440 CSS pixels.</li><li>Chrome and Edge verified the loading, empty, simulated error, and successful Retry states. Reviewed the chart layout visually at 320 and 1440 CSS pixels.</li><li>The restarted local API returned live counts from lms_db. Both groupings totaled two registrations at verification time. Screen-reader output remains unverified.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f64617368626f617264 -->
+<!-- code-reviewer:page:2f7369676e696e -->
+    <article id="page-2f7369676e696e">
+      <h2>Login Screen</h2>
+      <p><code>/signin</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the home page SignIn link, email and password fields, role selection, and server-side role validation for LRN-01 and UX-01 through UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome and Edge verified the sign-in screen at 320, 390, 768, and 1440 CSS pixels. Chrome also verified keyboard navigation from the home page and focus on the Login Screen heading.</li><li>PostgreSQL integration verified that a valid password with the wrong User Type is rejected and that sign-out invalidates the session.</li><li>ESLint and the Vite production build passed. Screen-reader output, Firefox, and Safari were not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f7369676e696e -->
+<!-- code-reviewer:page:2f7369676e696e2f6e6577 -->
+    <article id="page-2f7369676e696e2f6e6577">
+      <h2>Create your account</h2>
+      <p><code>/signin/new</code> · <time datetime="2026-12-11">2026-12-11</time></p>
+      <p>Reviewed the six-field New User form, catalogue-backed Course select, role-matched invitation step, and atomic saving of a student’s first course for LRN-01 and UX-01 through UX-03.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome and Edge checked the account form at 320, 390, 768, and 1440 CSS pixels. The 390 and 1440 layouts were visually inspected.</li><li>Chrome verified keyboard navigation from Home, focus on invitation verification, and focus and preserved field values after returning to edit the details.</li><li>Chrome verified course loading, failure, and Retry. Edge verified the empty catalogue state and that a Student cannot proceed without an available course.</li><li>The browser and PostgreSQL integration verified profile persistence, invitation role matching, and the Student’s chosen course in My courses. Integration also verified legacy activation, role authorization, and assignment isolation.</li><li>Backend tests, ESLint, and the Vite production build passed. Screen-reader output, Firefox, and Safari were not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f7369676e696e2f6e6577 -->
+<!-- code-reviewer:page:2f73747564656e742d64617368626f617264 -->
+    <article id="page-2f73747564656e742d64617368626f617264">
+      <h2>Student Dashboard</h2>
+      <p><code>/student-dashboard</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the Add Course and See Assignment panels, feedback states, and request authorization for the signed-in student.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome verified keyboard access to Add Course, loading, empty, error and Retry states, and saved course feedback. Chrome and Edge verified the dashboard at 320, 390, 768, and 1440 CSS pixels.</li><li>Browser and PostgreSQL integration verified that only the intended student sees an assignment. The database test also verified repeat course requests and unsigned or wrong-role access.</li><li>ESLint and the Vite production build passed. Screen-reader output, Firefox, and Safari were not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f73747564656e742d64617368626f617264 -->
+<!-- code-reviewer:page:2f666163756c74792d64617368626f617264 -->
+    <article id="page-2f666163756c74792d64617368626f617264">
+      <h2>Faculty Dashboard</h2>
+      <p><code>/faculty-dashboard</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed the form for sending an assignment to an active student and the faculty-only write endpoint.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome verified sending an assignment that appeared for its intended student and checked layout at 320, 390, 768, and 1440 CSS pixels.</li><li>PostgreSQL integration verified that student accounts cannot submit assignments and a retried faculty submission creates one assignment.</li><li>ESLint and the Vite production build passed. Screen-reader output, Firefox, and Safari were not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f666163756c74792d64617368626f617264 -->
+<!-- code-reviewer:page:2f61646d696e2d64617368626f617264 -->
+    <article id="page-2f61646d696e2d64617368626f617264">
+      <h2>Admin Dashboard</h2>
+      <p><code>/admin-dashboard</code> · <time datetime="2026-12-10">2026-12-10</time></p>
+      <p>Reviewed role-specific invitations and the administrator-only endpoint that issues a single-use code.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome verified creation and redemption of Student and Faculty invitations and checked layout at 320, 390, 768, and 1440 CSS pixels.</li><li>PostgreSQL integration verified that a student cannot create an invitation and that a used code cannot be redeemed again.</li><li>ESLint and the Vite production build passed. Screen-reader output, Firefox, and Safari were not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f61646d696e2d64617368626f617264 -->
+<!-- code-reviewer:page:2f646f63756d656e742d63686174 -->
+    <article id="page-2f646f63756d656e742d63686174">
+      <h2>Document chat</h2>
+      <p><code>/document-chat</code> · <time datetime="2026-12-11">2026-12-11</time></p>
+      <p>Reviewed PDF overviews, the Summarize PDF shortcut, and the compact conversation layout for phone and desktop screens.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Both prompts from the user’s screenshot returned a two-sentence overview citing LMSPRD.PDF, page 1. The backend also verified a one-sentence request, an unsupported question, and a filename that did not match the active PDF.</li><li>The PDF integration test passed for the free-course citation, authentication, account isolation, file switching, failed uploads, MCP errors, and the local test model.</li><li>Chrome and Edge verified the updated view at 320, 390, 768, 1280, and 1440 CSS pixels. The question box and Ask button fit at 390 × 844 and 1280 × 720. After resizing, the conversation remains scrollable so readers can reach the citation.</li><li>Chrome verified collapsed upload controls and focus returning to the question input after upload. Edge verified keyboard activation of Summarize PDF. Frontend lint and the production build passed.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f646f63756d656e742d63686174 -->
+<!-- code-reviewer:page:2f2363686174626f74 -->
+    <article id="page-2f2363686174626f74">
+      <h2>Home page LMS chatbot</h2>
+      <p><code>/#chatbot</code> · <time datetime="2026-12-11">2026-12-11</time></p>
+      <p>Reviewed the bottom-right chatbot launcher, the responsive question panel, and answers based on the fixed LMSPRD.PDF source.</p>
+      <h3>Findings</h3>
+      <p>No actionable findings in the reviewed scope.</p>
+      <h3>Checks and limitations</h3>
+      <ul><li>Chrome verified the Home page navigation, keyboard launch, Escape with focus restoration, and the old Document Chat URL opening the Home page chatbot.</li><li>Chrome verified the exact screenshot question and the free-course question from a signed-out session, citing LMSPRD.PDF pages 1 and 2 respectively.</li><li>Edge verified the panel and send control at 320, 390, and 768 CSS pixels. Chrome verified the desktop launcher.</li><li>The PDF integration test verified the root PDF source, unsupported questions, and isolation from private per-account uploads. ESLint and the production build passed. Screen-reader output was not exercised.</li></ul>
+    </article>
+<!-- /code-reviewer:page:2f2363686174626f74 -->
+<!-- code-reviewer:insert -->
+  </main>
+</body>
+</html>

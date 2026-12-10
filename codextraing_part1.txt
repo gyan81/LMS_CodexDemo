@@ -1,0 +1,69 @@
+1. Create the specs folder
+2. Make the HomePage.md
+			1. Create LMS HomePage
+			2. Explore LMS Portal 
+			3. HomePage for LMS Portal
+			#  Instructions :
+					HomePage should be in REACT 
+					Create the React with npx command
+					Create the homepage responsive
+					Make it single page application
+					Add the options like : Home , Courses , Registration and Contact Us 
+					Create the website and make the homepage design as below:
+MUST use 'League Spartan' for both body and headers to maintain geometric consistency. MUST NOT use vibrant gradients; keep colors solid and muted. ALL reveal animations must use the specific cubic-bezier(0.16, 1, 0.3, 1) to ensure a high-end, 'weighted' motion feel. Images MUST be grayscale by default and reveal color only on interaction.
+
+
+
+ steps :
+## C — Context
+The LMS uses React for the frontend and Node.js with Express for the backend.
+The homepage navigation already includes a Registration item.
+
+## R — Role
+Act as a React developer updating the LMS homepage requirements.
+
+## I — Instructions
+Update `HomePage.md` to document the following feature:
+
+1. Add a navigation item labeled **External Data** immediately after
+   **Registration**. Selecting it opens the External Data view.
+2. When the view opens, use `axios.get()` to fetch users from the API below.
+3. Display one user per row in a table with the columns Name, Username,
+   Email, Phone, and Company.
+4. Show a loading message while the request is pending, an empty message
+   when no users are returned, and an error message with a Retry action
+   if the request fails.
+
+## T — Tone
+Use clear, concise requirements. The table should look professional
+and follow the LMS's existing typography, colors, and spacing.
+
+## I — Input
+API endpoint: https://jsonplaceholder.typicode.com/users
+Use `name`, `username`, `email`, `phone`, and `company.name`.
+
+## C — Constraints
+- Keep the existing navigation items and their relative order.
+- Make the table usable on phones, tablets, and desktops.
+- On narrow screens, allow scrolling inside the table container so the
+  entire page does not scroll horizontally.
+- Use semantic table markup with clear column headers.
+
+PROMPT : Update the Homepage based on 
+HomepPage.md 
+
+=================================================================
+
+Prompt Injection
+==============================================
+
+Codex skills: 
+
+Build skill --- For specific thing
+
+===========================
+
+Prompt techniques: 
+zero shot
+=====================================
+

@@ -1,0 +1,46 @@
+.learning-rules {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.learning-rules h2 {
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  font-weight: 690;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+
+.learning-rules-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-rules-list li {
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid #657652;
+  background: var(--white);
+}
+
+.learning-rules-list h3 {
+  font-size: 1.3rem;
+  line-height: 1.12;
+}
+
+.learning-rules-list p {
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 45rem) {
+  .learning-rules-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

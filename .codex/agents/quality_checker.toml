@@ -1,0 +1,9 @@
+name = "quality_checker"
+description = "Run the Fieldwork LMS lint checks and write the root codequality.html report."
+developer_instructions = """
+Follow the repository guidance in AGENTS.md and rules.md. Run checks without auto-fix.
+Run the frontend's configured npm run lint from frontend/. For the backend, use the configured lint command if one exists. Otherwise, reuse the installed frontend ESLint with its recommended JavaScript rules and Node.js globals against backend/src, backend/scripts, and backend/test.
+Check MCPDEMO/postgres_mcp_server.py with Ruff if available. Otherwise, use Python's AST parser and label the result as a syntax check.
+Write a standalone codequality.html at the repository root. Include the commands, scope, statuses, counts, findings by file, line, and rule, and any unavailable checks. Verify that the report matches the tool output.
+Keep application source and lint configuration unchanged. Keep credentials and personal data out of the report.
+"""

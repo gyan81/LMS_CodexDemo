@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Quality Report</title>
+  <style>
+    :root { color-scheme: light; font: 1rem/1.55 system-ui, sans-serif; color: #1d2f39; background: #f3f6f7; }
+    body { margin: 0; }
+    main { max-width: 66rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0 0 .35rem; font-size: clamp(1.9rem, 6vw, 3rem); }
+    section { margin-block: 1.4rem; padding: clamp(1rem, 4vw, 1.6rem); border: 1px solid #cbd6dc; border-radius: .5rem; background: white; }
+    h2 { margin-top: 0; }
+    .meta { color: #405660; }
+    .table-scroll, pre { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .65rem .7rem; border-bottom: 1px solid #d6e1e6; vertical-align: top; }
+    thead { background: #e9f1f4; }
+    .pass { font-weight: 700; color: #205c3d; }
+    .unavailable { font-weight: 700; color: #794614; }
+    pre { padding: .8rem; border-radius: .35rem; background: #edf2f4; }
+    code { overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+    :focus-visible { outline: 2px solid #2d657d; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Code Quality Report</h1>
+      <p class="meta">Quality Checker · CodexTraining</p>
+      <p>ESLint reported 0 errors and 0 warnings across 36 JavaScript and JSX files. The Python MCP server passed a separate syntax check.</p>
+    </header>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <div class="table-scroll" role="region" aria-label="Code quality results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Check</th><th scope="col">Files</th><th scope="col">Status</th><th scope="col">Errors</th><th scope="col">Warnings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Frontend ESLint</th><td>19</td><td class="pass">Passed</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Backend ESLint</th><td>17</td><td class="pass">Passed</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Python syntax</th><td>1</td><td class="pass">Passed</td><td>0</td><td>—</td></tr>
+            <tr><th scope="row">Python lint (Ruff)</th><td>—</td><td class="unavailable">Unavailable</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings">
+      <h2 id="findings">Findings</h2>
+      <p>There were no lint findings with a file, line, or rule to report. The Python parser reported no syntax errors.</p>
+    </section>
+
+    <section aria-labelledby="commands">
+      <h2 id="commands">Commands and scope</h2>
+      <p>JavaScript checks used Node.js 24.14.0 and ESLint 9.39.5. Select a compatible Node.js version in PowerShell before running these commands.</p>
+
+      <h3>Frontend</h3>
+      <p>From <code>frontend/</code>, run the configured lint script and request JSON output for the totals. The project's configuration covers JavaScript and JSX.</p>
+      <pre><code>npm.cmd run lint -- --format json</code></pre>
+
+      <h3>Backend</h3>
+      <p>From the repository root, run the installed frontend ESLint package against the JavaScript files under <code>backend/src/</code>, <code>backend/scripts/</code>, and <code>backend/test/</code>. This applies ESLint's recommended rules and uses Node.js globals.</p>
+      <pre><code>@'
+const { createRequire } = require('node:module');
+const path = require('node:path');
+const fromFrontend = createRequire(path.resolve('frontend/package.json'));
+const { ESLint } = fromFrontend('eslint');
+const js = fromFrontend('@eslint/js');
+const globals = fromFrontend('globals');
+
+(async () =&gt; {
+  const eslint = new ESLint({
+    cwd: path.resolve('backend'),
+    overrideConfigFile: true,
+    overrideConfig: [
+      js.configs.recommended,
+      { languageOptions: { globals: globals.node } },
+    ],
+  });
+  const results = await eslint.lintFiles(['src/**/*.js', 'scripts/**/*.js', 'test/**/*.js']);
+  const formatter = await eslint.loadFormatter('json');
+  console.log(await formatter.format(results));
+  if (results.some(file =&gt; file.errorCount)) process.exitCode = 1;
+})().catch(error =&gt; {
+  console.error(error.message);
+  process.exitCode = 2;
+});
+'@ | node -</code></pre>
+
+      <h3>Python MCP server</h3>
+      <p>Ruff was unavailable as an executable or a Python module. From the repository root, run the syntax check with Python 3.11.2.</p>
+      <pre><code>python -c "import ast; from pathlib import Path; path = Path('MCPDEMO/postgres_mcp_server.py'); ast.parse(path.read_text(encoding='utf-8'), filename=str(path)); print('Syntax check passed')"</code></pre>
+    </section>
+  </main>
+</body>
+</html>
